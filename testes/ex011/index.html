@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mídias em HTML5</title>
+</head>
+<body>
+    <h1>Imagem dinamica</h1>
+    <p>
+        Abra essa aba em tamanhos diferentes ou diminua e aumente o tamanho do seu navegador
+    </p>
+
+    <picture>
+        <source media="(max-width: 750px)" srcset="imagens/ronald-p.png" type="image/png">
+        <source media="(max-width: 1050px)" srcset="imagens/ronald-m.png" type="image/png">
+       <img src="imagens/ronald-g.png" alt="">
+    </picture>
+
+    <h1>Reproduzindo audio</h1>
+    <p>Vamos aprender a reproduzir audio em HTML5</p>
+    <audio preload="metadata"
+    src="midia/teste-audio.mp3.mp4" controls>
+        <p>Infelizmente seu navegador não consegue reproduzir áudio. <a href="midia/teste-audio.mp3.mp4">Clique aqui para baixar o arquivopara baixar o arquivo  MP3</a></p>
+    </audio>
+    <body>
+    <html>

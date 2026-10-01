@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fontes externas</title>
+    <style>
+        @font-face {
+            font-family: Filx;
+            src: url('fontes/Filxgirl.TTF') format('opentype'), url(fontes/Filxgirl.TTF) format('truetype'));
+            font-size: 3em;
+            font-weight: normal;
+             /*
+             Tipos de format()
+             - opentype(oft)
+             - truetype(ttf)
+             - embedded-opentype
+             - truetype-att (Apple Advenced Typography)
+             - svg
+             */
+        }
+        body{
+            font-family: filx;
+        }
+        h1{
+            font-family: 'Filx', 'Times New Roman', Times, serif, serif;
+            font-size: 3em;
+            font-weight: normal;
+        }
+    </style>
+</head>
+<body>
+    <h1>Titulos</h1>
+    <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Tempora fugit provident eos alias, debitis ipsa dolores praesentium ea culpa harum necessitatibus, numquam doloremque expedita quia obcaecati! Voluptatem quasi fuga Lorem ipsum, dolor sit amet consectetur adipisicing elit. Voluptatem nobis voluptates, aliquid maxime eius dolor porro exercitationem beatae doloremque deleniti nesciunt fuga accusantium voluptas ipsum fugit a quas sint saepe.</p>
+</body>
+</html>

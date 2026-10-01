@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topo">
+  <div class="container">
+    <span class="tag">PORTAL DE ESTUDOS</span>
+    <h1>Sistemas de Informação</h1>
+    <p>Videoaulas, unidades e quizzes para revisão.</p>
+  </div>
+</header>
+
+<main class="container">
+  <section class="intro">
+    <h2>Conteúdo do curso</h2>
+    <p>Assista às aulas e faça o quiz correspondente à unidade ou à aula ao vivo.</p>
+  </section>
+
+  <section id="curso"></section>
+</main>
+
+<div id="quizModal" class="modal hidden">
+  <div class="quiz-box">
+    <button class="fechar" onclick="fecharQuiz()">×</button>
+    <div id="quizConteudo"></div>
+  </div>
+</div>
+
+<footer>
+  <p>Portal de Estudos • HTML + CSS + JavaScript</p>
+</footer>
+
+<script>
+const dados = [
+  {
+    titulo: "Unidade 1",
+    descricao: "Introdução aos Sistemas de Informação",
+    aulas: [
+      ["Aula 1", "gOauZn8yTa8"],
+      ["Aula 2", "9KxTsngFMqc"],
+      ["Aula 3", "Ugn76W4Q6u0"],
+      ["Aula 4", "LOIUZbMxBKU"]
+    ],
+    quiz: [
+      {
+        q: "Qual é uma finalidade central de um Sistema de Informação em uma organização?",
+        a: ["Apenas armazenar arquivos", "Auxiliar na coleta, tratamento e uso de informações", "Substituir todos os funcionários", "Servir somente para acessar a internet"],
+        c: 1
+      },
+      {
+        q: "Qual conjunto representa componentes normalmente associados a um Sistema de Informação?",
+        a: ["Hardware, software, dados, processos e pessoas", "Somente computadores e monitores", "Somente internet e redes sociais", "Apenas bancos de dados"],
+        c: 0
+      },
+      {
+        q: "Qual sistema é associado a tarefas operacionais e rotineiras de uma organização?",
+        a: ["SPT", "SSE", "SSD", "Sistema especialista"],
+        c: 0
+      },
+      {
+        q: "O SIG é utilizado principalmente para:",
+        a: ["Produzir relatórios para apoiar processos gerenciais", "Substituir o sistema operacional do computador", "Criar apenas páginas pessoais", "Controlar exclusivamente cabos de rede"],
+        c: 0
+      },
+      {
+        q: "Por que informações são importantes para a tomada de decisão?",
+        a: ["Porque permitem analisar dados e reduzir decisões baseadas apenas em suposições", "Porque eliminam qualquer risco", "Porque tornam desnecessário o planejamento", "Porque impedem mudanças na organização"],
+        c: 0
+      }
+    ]
+  },
+  {
+    titulo: "Unidade 2",
+    descricao: "Desenvolvimento, projetos e recursos de Sistemas de Informação",
+    aulas: [
+      ["Aula 1", "78sdpaKvblQ"],
+      ["Aula 2", "Pa4pFoMadrE"],
+      ["Aula 3", "bj8jt4VewWA"],
+      ["Aula 4", "WAX3GNmC3gc"],
+      ["Aula 5", "avGaADj9ank"]
+    ],
+    quiz: [
+      {
+        q: "Qual é o objetivo da gerência de requisitos no desenvolvimento de sistemas?",
+        a: ["Compreender e controlar as necessidades e características que o sistema deve atender", "Escolher apenas a cor da interface", "Excluir os usuários do processo", "Evitar qualquer documentação"],
+        c: 0
+      },
+      {
+        q: "O que a EAP (Estrutura Analítica do Projeto) organiza?",
+        a: ["As entregas e partes do trabalho do projeto em estrutura hierárquica", "Somente os salários da equipe", "Somente os computadores usados", "Apenas os horários dos funcionários"],
+        c: 0
+      },
+      {
+        q: "Uma característica importante de um projeto é:",
+        a: ["Ter objetivo e duração definidos", "Ser obrigatoriamente uma atividade diária", "Não possuir entregas", "Nunca terminar"],
+        c: 0
+      },
+      {
+        q: "Qual é uma função importante do gerente de projetos?",
+        a: ["Integrar pessoas, tarefas, recursos e objetivos do projeto", "Executar sozinho todas as tarefas", "Evitar comunicação com o cliente", "Eliminar todo planejamento"],
+        c: 0
+      },
+      {
+        q: "O que caracteriza um ERP?",
+        a: ["Integra diferentes processos e informações da organização em um sistema integrado", "É exclusivamente um editor de textos", "É apenas um antivírus", "É um dispositivo de armazenamento externo"],
+        c: 0
+      }
+    ]
+  },
+  {
+    titulo: "Unidade 3",
+    descricao: "Gestão de TI, serviços, segurança e conhecimento",
+    aulas: [
+      ["Aula 1", "ogIBmbqywnQ"],
+      ["Aula 2", "C7i4jAD3xKQ"],
+      ["Aula 3", "Mc8sy4_A6pA"],
+      ["Aula 4", "4lsLUkejqDs"],
+      ["Aula 5", "SaeKKVwNzI4"]
+    ],
+    quiz: [
+      {
+        q: "O que é gestão de incidentes em TI?",
+        a: ["Gerenciamento de eventos não planejados que interrompem ou reduzem a qualidade dos serviços", "Criação de logotipos", "Compra de computadores sem planejamento", "Exclusão de todos os registros"],
+        c: 0
+      },
+      {
+        q: "Qual é a finalidade da gestão de mudanças em TI?",
+        a: ["Gerenciar alterações na infraestrutura e nos serviços preservando disponibilidade, segurança e qualidade", "Impedir qualquer atualização", "Excluir os sistemas antigos sem análise", "Criar somente relatórios financeiros"],
+        c: 0
+      },
+      {
+        q: "A gestão de disponibilidade procura:",
+        a: ["Garantir que os serviços estejam disponíveis quando necessários em níveis aceitáveis", "Reduzir a quantidade de usuários", "Impedir o uso da internet", "Substituir o banco de dados"],
+        c: 0
+      },
+      {
+        q: "Qual atividade está diretamente relacionada à segurança da informação?",
+        a: ["Proteção da infraestrutura e dos dados contra ameaças", "Criação de apresentações sem objetivo", "Apenas impressão de documentos", "Somente organização de reuniões"],
+        c: 0
+      },
+      {
+        q: "Qual é uma vantagem da gestão do conhecimento para uma organização?",
+        a: ["Permitir que conhecimentos relevantes sejam utilizados para melhorar processos e decisões", "Eliminar a necessidade de aprendizado", "Impedir o compartilhamento de informações", "Substituir todos os sistemas de informação"],
+        c: 0
+      }
+    ]
+  },
+  {
+    titulo: "Aulas ao vivo",
+    descricao: "Revisão geral das aulas ao vivo",
+    aulas: [
+      ["Ao Vivo 1", "r1HflSehH5Y"],
+      ["Ao Vivo 2", "BzhGdaxadLI"],
+      ["Ao Vivo 3", "DtDKjQx5DsA"],
+      ["Ao Vivo 4", "7o9vP53ReT0"]
+    ],
+    quizPorAula: [
+      {
+        titulo: "Quiz - Aula ao Vivo 1",
+        perguntas: [
+          {
+            q: "Em um Sistema de Informação, qual elemento representa as pessoas que utilizam e tomam decisões a partir das informações?",
+            a: ["Recursos humanos", "Somente hardware", "Somente banco de dados", "Somente rede"],
+            c: 0
+          },
+          {
+            q: "Qual é a relação correta entre dados e informação?",
+            a: ["Informações são obtidas a partir do processamento e organização de dados", "Dados e informação são sempre exatamente a mesma coisa", "Informação não depende de dados", "Dados existem apenas em papel"],
+            c: 0
+          },
+          {
+            q: "Qual é um objetivo dos sistemas de informação nas organizações?",
+            a: ["Apoiar processos e decisões", "Eliminar todos os processos", "Impedir o acesso a informações", "Substituir toda a gestão"],
+            c: 0
+          },
+          {
+            q: "Qual recurso é responsável por executar instruções e processar dados em um computador?",
+            a: ["Processador", "Monitor", "Teclado", "Gabinete vazio"],
+            c: 0
+          },
+          {
+            q: "Um banco de dados é utilizado principalmente para:",
+            a: ["Armazenar e organizar dados para utilização pelos sistemas", "Exibir somente vídeos", "Substituir o sistema operacional", "Criar cabos de rede"],
+            c: 0
+          }
+        ]
+      },
+      {
+        titulo: "Quiz - Aula ao Vivo 2",
+        perguntas: [
+          {
+            q: "O que significa escopo em um projeto?",
+            a: ["O conjunto de trabalho e entregas que fazem parte do projeto", "Somente o valor do salário da equipe", "A velocidade da internet", "A marca dos computadores"],
+            c: 0
+          },
+          {
+            q: "Qual ferramenta apresenta o trabalho do projeto de forma hierárquica?",
+            a: ["EAP/WBS", "Firewall", "Banco de dados", "Editor de imagens"],
+            c: 0
+          },
+          {
+            q: "Por que um cronograma é utilizado?",
+            a: ["Para organizar atividades e seus períodos de execução", "Para armazenar senhas", "Para substituir o orçamento", "Para configurar um monitor"],
+            c: 0
+          },
+          {
+            q: "Qual é uma responsabilidade típica do gerente de projetos?",
+            a: ["Coordenar e acompanhar o trabalho para alcançar os objetivos", "Trabalhar sem equipe em todos os projetos", "Evitar o planejamento", "Excluir os requisitos"],
+            c: 0
+          },
+          {
+            q: "Stakeholders são:",
+            a: ["Partes interessadas ou afetadas pelo projeto", "Somente programadores", "Somente computadores", "Apenas fornecedores de internet"],
+            c: 0
+          }
+        ]
+      },
+      {
+        titulo: "Quiz - Aula ao Vivo 3",
+        perguntas: [
+          {
+            q: "Qual prática está relacionada ao gerenciamento de serviços de TI?",
+            a: ["Gestão de incidentes", "Edição de fotos", "Design gráfico", "Produção musical"],
+            c: 0
+          },
+          {
+            q: "A gestão de problemas busca principalmente:",
+            a: ["Identificar e resolver causas de problemas para evitar futuras interrupções", "Criar apresentações", "Comprar monitores", "Aumentar a quantidade de arquivos"],
+            c: 0
+          },
+          {
+            q: "O que a gestão de continuidade de serviços procura garantir?",
+            a: ["Continuidade dos serviços mesmo diante de interrupções ou desastres", "Exclusão de todos os sistemas", "Uso exclusivo de computadores locais", "Fim dos backups"],
+            c: 0
+          },
+          {
+            q: "Qual serviço envolve monitoramento e gerenciamento da conectividade de uma organização?",
+            a: ["Gerenciamento de rede", "Edição de texto", "Design de interfaces", "Produção de vídeos"],
+            c: 0
+          },
+          {
+            q: "Qual é uma preocupação da segurança da informação?",
+            a: ["Proteger dados e infraestrutura contra ameaças", "Eliminar senhas", "Liberar qualquer acesso", "Desativar registros"],
+            c: 0
+          }
+        ]
+      },
+      {
+        titulo: "Quiz - Aula ao Vivo 4",
+        perguntas: [
+          {
+            q: "Qual habilidade é importante para profissionais de Sistemas de Informação?",
+            a: ["Conhecimento tecnológico aliado à capacidade de comunicação e colaboração", "Somente habilidade de digitação", "Somente conhecimento de hardware", "Nenhuma habilidade de comunicação"],
+            c: 0
+          },
+          {
+            q: "Por que a melhoria contínua é importante na gestão de TI?",
+            a: ["Porque permite aperfeiçoar processos e serviços ao longo do tempo", "Porque impede mudanças", "Porque elimina a necessidade de usuários", "Porque substitui todos os sistemas"],
+            c: 0
+          },
+          {
+            q: "Qual alternativa representa uma aplicação de TI alinhada ao negócio?",
+            a: ["Usar informações para apoiar objetivos e decisões organizacionais", "Usar tecnologia sem considerar necessidades", "Evitar qualquer análise", "Desconectar todos os sistemas"],
+            c: 0
+          },
+          {
+            q: "O armazenamento em nuvem permite:",
+            a: ["Acessar recursos e dados por serviços disponibilizados remotamente", "Usar somente armazenamento em papel", "Eliminar a internet", "Impedir o compartilhamento de dados"],
+            c: 0
+          },
+          {
+            q: "Qual é uma finalidade de indicadores de desempenho?",
+            a: ["Acompanhar e avaliar resultados por meio de métricas", "Eliminar objetivos", "Impedir medições", "Substituir todos os usuários"],
+            c: 0
+          }
+        ]
+      }
+    ]
+  }
+];
+
+const curso = document.getElementById("curso");
+
+function videoCard(nome, id) {
+  return `
+    <article class="aula-card">
+      <div class="video">
+        <iframe
+          src="https://www.youtube.com/embed/${id}"
+          title="${nome}"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="aula-info">
+        <h3>${nome}</h3>
+      </div>
+    </article>
+  `;
+}
+
+function renderCurso() {
+  let html = "";
+
+  dados.forEach((item, unidadeIndex) => {
+    if (item.quiz) {
+      html += `
+        <section class="unidade">
+          <div class="unidade-header">
+            <div>
+              <span class="numero">${item.titulo}</span>
+              <h2>${item.descricao}</h2>
+            </div>
+            <button class="quiz-btn" onclick="abrirQuiz(${unidadeIndex})">Fazer quiz da unidade</button>
+          </div>
+          <div class="aulas-grid">
+            ${item.aulas.map(a => videoCard(a[0], a[1])).join("")}
+          </div>
+        </section>
+      `;
+    } else {
+      html += `
+        <section class="unidade">
+          <div class="unidade-header">
+            <div>
+              <span class="numero">AULAS COMPLEMENTARES</span>
+              <h2>${item.descricao}</h2>
+            </div>
+          </div>
+          <div class="aulas-grid">
+            ${item.aulas.map((a, i) => `
+              <article class="aula-card live-card">
+                <div class="video">
+                  <iframe
+                    src="https://www.youtube.com/embed/${a[1]}"
+                    title="${a[0]}"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                  </iframe>
+                </div>
+                <div class="aula-info">
+                  <h3>${a[0]}</h3>
+                  <button class="quiz-btn small" onclick="abrirQuizLive(${i})">Fazer quiz desta aula</button>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+  });
+
+  curso.innerHTML = html;
+}
+
+let quizAtual = null;
+let perguntaAtual = 0;
+let pontos = 0;
+
+function abrirQuiz(indice) {
+  quizAtual = dados[indice].quiz;
+  perguntaAtual = 0;
+  pontos = 0;
+  document.getElementById("quizModal").classList.remove("hidden");
+  mostrarPergunta(dados[indice].titulo);
+}
+
+function abrirQuizLive(indice) {
+  quizAtual = dados[3].quizPorAula[indice].perguntas;
+  perguntaAtual = 0;
+  pontos = 0;
+  document.getElementById("quizModal").classList.remove("hidden");
+  mostrarPergunta(dados[3].quizPorAula[indice].titulo);
+}
+
+function mostrarPergunta(titulo) {
+  const p = quizAtual[perguntaAtual];
+
+  document.getElementById("quizConteudo").innerHTML = `
+    <span class="quiz-label">${titulo}</span>
+    <div class="progresso">Pergunta ${perguntaAtual + 1} de ${quizAtual.length}</div>
+    <h2>${p.q}</h2>
+
+    <div class="opcoes">
+      ${p.a.map((opcao, i) => `
+        <button class="opcao" onclick="responder(${i}, ${p.c})">
+          <span>${String.fromCharCode(65 + i)}</span>
+          ${opcao}
+        </button>
+      `).join("")}
+    </div>
+  `;
+}
+
+function responder(escolha, correta) {
+  const botoes = document.querySelectorAll(".opcao");
+  botoes.forEach(b => b.disabled = true);
+
+  if (escolha === correta) {
+    pontos++;
+    botoes[escolha].classList.add("certa");
+  } else {
+    botoes[escolha].classList.add("errada");
+    botoes[correta].classList.add("certa");
+  }
+
+  setTimeout(() => {
+    perguntaAtual++;
+
+    if (perguntaAtual < quizAtual.length) {
+      mostrarPergunta("");
+    } else {
+      mostrarResultado();
+    }
+  }, 900);
+}
+
+function mostrarResultado() {
+  const percentual = Math.round((pontos / quizAtual.length) * 100);
+
+  let mensagem = "Continue estudando!";
+  if (percentual >= 80) mensagem = "Excelente resultado!";
+  else if (percentual >= 60) mensagem = "Bom resultado!";
+
+  document.getElementById("quizConteudo").innerHTML = `
+    <div class="resultado">
+      <span class="resultado-icon">✓</span>
+      <h2>Quiz concluído!</h2>
+      <p>${mensagem}</p>
+      <div class="pontuacao">${pontos}/${quizAtual.length}</div>
+      <strong>${percentual}% de acertos</strong>
+      <button class="quiz-btn" onclick="perguntaAtual=0; pontos=0; mostrarPergunta('Quiz')">
+        Refazer quiz
+      </button>
+      <button class="secundario" onclick="fecharQuiz()">Fechar</button>
+    </div>
+  `;
+}
+
+function fecharQuiz() {
+  document.getElementById("quizModal").classList.add("hidden");
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") fecharQuiz();
+});
+
+renderCurso();
+</script>
+</body>
+</html>
