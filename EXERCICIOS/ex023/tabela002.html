@@ -19,8 +19,15 @@
             padding: 10px;
         }
 
+        caption {
+            font-size: 1.3em;
+            font-weight: bold;
+            padding: 10px;
+            background-color: lightgray;
+        }
+
         thead {
-            background-color: gray;
+            background-color: rgb(78, 78, 78);
             color: white;
         }
 
@@ -44,11 +51,13 @@
     <table>
         <thead>
             <tr>
-                <th>Estado</th>
-                <th>População</th>
+                <th scope="col">Estado</th>
+                <th scope="col">População</th>
             </tr>
         </thead>
-            
+        
+        <caption>População das Unidades Federativas do Brasil</caption>
+
         <tbody>
             <tr>
                 <td>São Paulo</td>
@@ -184,7 +193,7 @@
             
         <tfoot>
             <tr>
-                <th>Total de Habitantes</th>
+                <th scope="row">Total de Habitantes</th>
                 <td class="num"><strong>210.147.125</strong></td>
             </tr>
         </tfoot>
