@@ -12,11 +12,28 @@
         table {
             width: 500px;
             border-collapse: collapse;
+            position: relative;
         }
 
         td, th {
             border: 1px solid black;
             padding: 10px;
+        }
+
+        thead > tr > th {
+            position: sticky;
+            top: -1px;
+            background-color: rgb(78, 78, 78);
+        }
+
+        /**
+        odd > impar
+        even >par
+        numero > Xn
+        **/
+
+        tbody > tr:nth-child(odd) {
+            background-color: lightgray;
         }
 
         caption {
@@ -198,5 +215,4 @@
             </tr>
         </tfoot>
     </table>
-</body>
 </html>
