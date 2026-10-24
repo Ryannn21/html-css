@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabelas</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 300px;
+        }
+
+        caption {
+            font-size: 1.3em;
+            font-weight: bold;
+            padding: 10px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <table>
+        <caption>
+            Filmes Favoritos
+        </caption>
+        <thead>
+            <tr>
+                <td>Grupo</td>
+                <td>Nomes</td>
+                <td colspan="3">Filmes</td>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <th rowspan="3">Mulheres</th>
+                <td>Ana</td>
+                <td>Hulk</td>
+                <td>Homem</td>
+                <td>Rambo</td>
+            </tr>
+            <tr>
+                <td>Bia</td>
+                <td>Alien</td>
+                <td>Inception</td>
+                <td>Batman</td>
+            </tr>
+            <tr>
+                <td>Claudia</td>
+                <td>Matrix</td>
+                <td>Big Hero</td>
+                <td>Vingadores</td>
+            </tr>
+            
+            <tr>
+                <th rowspan="3">Homens</th>
+                <td>Joao</td>
+                <td>Intocaveis</td>
+                <td>Oblivion</td>
+                <td>Amnesia</td>
+            </tr>
+            <tr>
+                <td>Bruno</td>
+                <td>Gladiador</td>
+                <td>Wall-E</td>
+                <td>Old</td>
+            </tr>
+            <tr>
+                <td>Ricardo</td>
+                <td>Star Wars </td>
+                <td>Driver</td>
+                <td>Toy Story</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
